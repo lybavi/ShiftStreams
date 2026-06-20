@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "ShiftStream"
+version = "1.0.0"
+id = "artifacts/shiftstream"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23417
+
+[services.development]
+run = "pnpm --filter @workspace/shiftstream run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/shiftstream", "run", "build" ]
+publicDir = "artifacts/shiftstream/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23417"
+BASE_PATH = "/"
